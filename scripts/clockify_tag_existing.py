@@ -18,7 +18,7 @@ from typing import Any
 
 from dotenv import load_dotenv
 from zoneinfo import ZoneInfo
-from clockify_tags import DESCRIPTION_TO_TAG_NAME, find_missing_tag_names, resolve_tag_id, tags_by_name
+from clockify_tags import description_to_tag_name, find_missing_tag_names, resolve_tag_id, tags_by_name
 
 API_BASE = "https://api.clockify.me/api/v1"
 
@@ -269,7 +269,7 @@ def run(cfg: Config) -> int:
             if not isinstance(description, str) or not isinstance(entry_id, str):
                 skipped_count += 1
                 continue
-            mapped_tag_name = DESCRIPTION_TO_TAG_NAME.get(description)
+            mapped_tag_name = description_to_tag_name().get(description)
             if mapped_tag_name is None:
                 skipped_count += 1
                 continue

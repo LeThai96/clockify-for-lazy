@@ -23,7 +23,7 @@ from dotenv import load_dotenv
 from zoneinfo import ZoneInfo
 
 import clockify_daily as cd
-from clockify_tags import DESCRIPTION_TO_TAG_NAME, find_missing_tag_names, resolve_tag_id, tags_by_name
+from clockify_tags import description_to_tag_name, find_missing_tag_names, resolve_tag_id, tags_by_name
 
 REVIEWS_DIR = Path("reviews")
 PAGE_SIZE = 5000
@@ -412,7 +412,7 @@ def _review_workday(
             issues.append(
                 f"{label}: description {entry.description!r} is not in DESCRIPTIONS"
             )
-        tag_name = DESCRIPTION_TO_TAG_NAME.get(entry.description)
+        tag_name = description_to_tag_name().get(entry.description)
         if tag_name is None:
             issues.append(f"{label}: no tag mapping for description {entry.description!r}")
         else:
@@ -667,7 +667,7 @@ def _create_planned(
     planned: PlannedEntry,
     tag_name_to_id: dict[str, str],
 ) -> None:
-    tag_name = DESCRIPTION_TO_TAG_NAME.get(planned.description)
+    tag_name = description_to_tag_name().get(planned.description)
     tag_id = (
         resolve_tag_id(tag_name_to_id, tag_name)
         if tag_name is not None and tag_name_to_id

@@ -57,7 +57,10 @@ STEP_MINUTES=5
 
 DAY_OFF=2026-04-07,2026-04-15
 PUBLIC_HOLIDAYS=2026-01-01,2026-04-30,2026-05-01
+CLOCKIFY_TAG_MAP='{"Meeting": ["Meeting", "Planning", "Sync with team"], "Bug fixes": ["Fixing bugs"], "Development": ["Analyze requirements", "Doing tasks"], "Code review": ["Code review"], "Documenting": ["Documentation"], "On-Leave": ["Day off", "Annual leave"], "Public Holiday": ["Public holiday"]}'
 ```
+
+`CLOCKIFY_TAG_MAP` is a JSON object grouped by Clockify tag name. Local runs read it from `.env`. If it is unset, the script uses the same default mapping.
 
 ## Usage
 
@@ -160,6 +163,7 @@ Set repository variables under **Settings → Secrets and variables → Actions 
 | `MIN_MINUTES` | `30` |
 | `MAX_MINUTES` | `120` |
 | `PUBLIC_HOLIDAYS` | empty (comma- or newline-separated `YYYY-MM-DD`) |
+| `CLOCKIFY_TAG_MAP` | built-in mapping (JSON object: tag name → descriptions) |
 
 `PUBLIC_HOLIDAYS` is a repository variable, so changing the holiday list does not require a code change. Example:
 
@@ -167,7 +171,7 @@ Set repository variables under **Settings → Secrets and variables → Actions 
 2026-01-01,2026-04-30,2026-05-01,2026-09-01,2026-09-02
 ```
 
-One date per line also works. `.env` is not on the runner; local runs read `PUBLIC_HOLIDAYS` from `.env`, and Actions reads the variable.
+One date per line also works. `.env` is not on the runner; local runs read `PUBLIC_HOLIDAYS` and `CLOCKIFY_TAG_MAP` from `.env`, and Actions reads the variables.
 
 The schedule stays in the workflow file as `0 5 * * *` (05:00 UTC, 12:00 Asia/Bangkok). GitHub Actions does not expand variables inside `cron`, so changing the run time still means editing that line.
 

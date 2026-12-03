@@ -19,7 +19,7 @@ from datetime import date, datetime, time, timedelta, timezone
 from typing import Any, TextIO
 from dotenv import load_dotenv
 from zoneinfo import ZoneInfo
-from clockify_tags import DESCRIPTION_TO_TAG_NAME, find_missing_tag_names, resolve_tag_id, tags_by_name
+from clockify_tags import description_to_tag_name, find_missing_tag_names, resolve_tag_id, tags_by_name
 
 API_BASE = "https://api.clockify.me/api/v1"
 
@@ -668,7 +668,7 @@ def run(cfg: Config) -> int:
         entries = _planned_entries_for_day(cfg, day, day_kind)
 
         for start, end, desc, billable in entries:
-            tag_name = DESCRIPTION_TO_TAG_NAME.get(desc)
+            tag_name = description_to_tag_name().get(desc)
             tag_id = (
                 resolve_tag_id(tag_name_to_id, tag_name)
                 if (tag_name is not None and tag_name_to_id)

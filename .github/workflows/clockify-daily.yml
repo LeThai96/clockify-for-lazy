@@ -29,6 +29,7 @@ jobs:
       MIN_MINUTES: ${{ vars.MIN_MINUTES || '30' }}
       MAX_MINUTES: ${{ vars.MAX_MINUTES || '120' }}
       PUBLIC_HOLIDAYS: ${{ vars.PUBLIC_HOLIDAYS }}
+      CLOCKIFY_TAG_MAP: ${{ vars.CLOCKIFY_TAG_MAP }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
