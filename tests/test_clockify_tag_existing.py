@@ -62,7 +62,7 @@ def test_run_updates_matching_entries(monkeypatch: pytest.MonkeyPatch) -> None:
         cte,
         "list_time_entries",
         lambda *_a, **_k: [
-            {"id": "e1", "description": "Meeting", "tagIds": []},
+            {"id": "e1", "description": "Daily", "tagIds": []},
             {"id": "e2", "description": "Doing tasks", "tagIds": ["existing"]},
             {"id": "e3", "description": "Random task", "tagIds": []},
             {"id": "e4", "description": "Planning", "tagIds": ["tag-meeting"]},

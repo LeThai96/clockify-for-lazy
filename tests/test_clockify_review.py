@@ -82,7 +82,7 @@ def _pe(
 
 def _valid_workday_pair(day: date = date(2026, 4, 1)) -> list[cr.ParsedEntry]:
     return [
-        _pe("e1", _dt(9, day=day), _dt(11, day=day), "Meeting", tag_id="tag-meeting"),
+        _pe("e1", _dt(9, day=day), _dt(11, day=day), "Daily", tag_id="tag-meeting"),
         _pe(
             "e2",
             _dt(13, day=day),
@@ -181,7 +181,7 @@ def test_review_passing_workday() -> None:
 
 def test_review_workday_total_minutes() -> None:
     entries = [
-        _pe("e1", _dt(9), _dt(10), "Meeting", tag_id="tag-meeting"),
+        _pe("e1", _dt(9), _dt(10), "Daily", tag_id="tag-meeting"),
         _pe("e2", _dt(13), _dt(14), "Doing tasks", tag_id="tag-dev"),
     ]
     result = cr._review_day(_cfg(), date(2026, 4, 1), entries, TAG_MAP, run_id=GUID)
@@ -191,7 +191,7 @@ def test_review_workday_total_minutes() -> None:
 
 def test_review_workday_outside_window() -> None:
     entries = [
-        _pe("e1", _dt(8), _dt(10), "Meeting", tag_id="tag-meeting"),
+        _pe("e1", _dt(8), _dt(10), "Daily", tag_id="tag-meeting"),
         _pe("e2", _dt(13), _dt(14), "Doing tasks", tag_id="tag-dev"),
     ]
     result = cr._review_day(_cfg(), date(2026, 4, 1), entries, TAG_MAP, run_id=GUID)
@@ -200,7 +200,7 @@ def test_review_workday_outside_window() -> None:
 
 def test_review_workday_step_grid() -> None:
     entries = [
-        _pe("e1", _dt(9, 2), _dt(11, 2), "Meeting", tag_id="tag-meeting"),
+        _pe("e1", _dt(9, 2), _dt(11, 2), "Daily", tag_id="tag-meeting"),
         _pe("e2", _dt(13), _dt(14), "Doing tasks", tag_id="tag-dev"),
     ]
     result = cr._review_day(_cfg(), date(2026, 4, 1), entries, TAG_MAP, run_id=GUID)

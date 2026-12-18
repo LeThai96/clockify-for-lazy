@@ -24,7 +24,7 @@ from clockify_tags import description_to_tag_name, find_missing_tag_names, resol
 API_BASE = "https://api.clockify.me/api/v1"
 
 DEFAULT_DESCRIPTIONS = [
-    "Meeting",
+    "Daily",
     "Fixing bugs",
     "Analyze requirements",
     "Doing tasks",
